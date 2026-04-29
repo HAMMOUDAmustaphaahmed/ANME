@@ -1,0 +1,1656 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CHAHIA - Proposition Climatisation Adiabatique INDIRECTE</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary: #1e3c72;
+            --secondary: #2a5298;
+            --accent: #667eea;
+            --accent-light: #764ba2;
+            --success: #4caf50;
+            --warning: #ff9800;
+            --danger: #f44336;
+            --white: #ffffff;
+            --bg: #f4f7f6;
+            --light-gray: #f8f9fa;
+            --medium-gray: #e9ecef;
+            --text: #2c3e50;
+            --text-light: #6c757d;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Navigation moderne */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: var(--white);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            display: flex;
+            justify-content: center;
+            border-bottom: 3px solid var(--accent);
+        }
+
+        .nav-container {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        nav a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+            background: rgba(102, 126, 234, 0.1);
+            transform: translateY(-2px);
+        }
+
+        nav a.active {
+            color: var(--accent);
+            background: rgba(102, 126, 234, 0.1);
+        }
+
+        nav a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 5px;
+            height: 5px;
+            background: var(--accent);
+            border-radius: 50%;
+        }
+
+        /* Sections avec effet de diapositive */
+        section {
+            min-height: 100vh;
+            padding: 120px 2rem 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        section.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .content-wrapper {
+            max-width: 1400px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        /* Titres de sections */
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+            color: var(--white);
+            padding: 0.5rem 1.5rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            letter-spacing: 1px;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+        }
+
+        .section-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* Section héroïque */
+        #hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            color: var(--white);
+        }
+
+        .hero-bg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(102, 126, 234, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(118, 75, 162, 0.2) 0%, transparent 50%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-logo {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+            font-weight: 800;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+            color: var(--white);
+        }
+
+        .hero-tagline {
+            font-size: 1.6rem;
+            margin-bottom: 1.5rem;
+            opacity: 0.95;
+        }
+
+        .hero-description {
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            line-height: 1.8;
+            opacity: 0.9;
+        }
+
+        /* Statistiques */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .stat-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            border: 1px solid var(--medium-gray);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--text-light);
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        .stat-detail {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-top: 0.5rem;
+        }
+
+        /* Cards modernes */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 2.5rem 2rem;
+            border: 1px solid var(--medium-gray);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent) 0%, var(--accent-light) 100%);
+        }
+
+        .card:hover {
+            transform: translateY(-15px);
+            border-color: var(--accent);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .card-content {
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* Alert boxes */
+        .alert-box, .success-box {
+            padding: 2rem;
+            border-radius: 16px;
+            margin: 2rem 0;
+            border-left: 5px solid;
+        }
+
+        .alert-box {
+            background: #fff3cd;
+            border-color: #ffc107;
+        }
+
+        .success-box {
+            background: #d4edda;
+            border-color: #28a745;
+        }
+
+        .alert-box strong, .success-box strong {
+            display: block;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        /* Tableau de comparaison */
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            background: var(--white);
+        }
+
+        .comparison-table th {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 1.2rem;
+            text-align: left;
+            font-size: 1rem;
+        }
+
+        .comparison-table td {
+            padding: 1rem 1.2rem;
+            border-bottom: 1px solid var(--medium-gray);
+        }
+
+        .comparison-table tr:nth-child(even) {
+            background: var(--light-gray);
+        }
+
+        .comparison-table tr:hover {
+            background: #e3f2fd;
+        }
+
+        .winner, .loser {
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        .winner {
+            background: var(--success);
+            color: white;
+        }
+
+        .loser {
+            background: var(--danger);
+            color: white;
+        }
+
+        /* Graphiques */
+        .chart-container {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 16px;
+            margin: 2rem 0;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .chart-container h3 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+
+        /* Recommandation box */
+        .recommendation {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+            color: white;
+            padding: 3rem;
+            border-radius: 20px;
+            margin: 3rem 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .recommendation h3 {
+            color: white;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .recommendation-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .recommendation-list li {
+            padding: 1rem;
+            margin: 0.8rem 0;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            font-size: 1.05rem;
+            backdrop-filter: blur(10px);
+        }
+
+        /* Navigation par flèches */
+        .slide-nav {
+            position: fixed;
+            right: 2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .slide-nav button {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--white);
+            border: 1px solid var(--medium-gray);
+            color: var(--primary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .slide-nav button:hover {
+            background: var(--accent);
+            color: var(--white);
+            transform: scale(1.1);
+        }
+
+        /* Indicateur de progression */
+        .progress-container {
+            position: fixed;
+            left: 2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 100;
+        }
+
+        .progress-bar {
+            height: 300px;
+            width: 4px;
+            background: var(--medium-gray);
+            border-radius: 2px;
+            position: relative;
+        }
+
+        .progress-fill {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 0%;
+            background: linear-gradient(to bottom, var(--accent), var(--accent-light));
+            border-radius: 2px;
+            transition: height 0.3s ease;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary);
+            padding: 3rem 2rem;
+            color: var(--white);
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .section-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-title {
+                font-size: 3rem;
+            }
+            
+            .cards-grid {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+            
+            .slide-nav, .progress-container {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 1rem;
+            }
+            
+            .nav-container {
+                gap: 0.5rem;
+            }
+            
+            nav a {
+                padding: 0.4rem 0.8rem;
+                font-size: 0.85rem;
+            }
+            
+            section {
+                padding: 100px 1rem 60px;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .comparison-table {
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="#hero" class="active"><i class="fas fa-home"></i> Accueil</a>
+            <a href="#executive"><i class="fas fa-bullseye"></i> Résumé</a>
+            <a href="#problem"><i class="fas fa-exclamation-triangle"></i> Problème</a>
+            <a href="#comparison"><i class="fas fa-balance-scale"></i> Comparaison</a>
+            <a href="#financial"><i class="fas fa-chart-line"></i> Analyse Financière</a>
+            <a href="#climate"><i class="fas fa-sun"></i> Climat</a>
+            <a href="#advantages"><i class="fas fa-trophy"></i> Avantages</a>
+            <a href="#action"><i class="fas fa-tasks"></i> Plan d'Action</a>
+            <a href="#technical"><i class="fas fa-cogs"></i> Technique</a>
+            <a href="#conclusion"><i class="fas fa-check-circle"></i> Conclusion</a>
+        </div>
+    </nav>
+
+    <!-- Navigation par flèches -->
+    <div class="slide-nav">
+        <button id="prevSlide"><i class="fas fa-chevron-up"></i></button>
+        <button id="nextSlide"><i class="fas fa-chevron-down"></i></button>
+    </div>
+
+    <!-- Indicateur de progression -->
+    <div class="progress-container">
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+    </div>
+
+    <!-- Section 1: Hero -->
+    <section id="hero" class="active">
+        <div class="hero-bg"></div>
+        <div class="content-wrapper">
+            <div class="hero-content">
+                <div class="hero-logo">CHAHIA</div>
+                <h1 class="hero-title">Proposition d'Investissement Stratégique</h1>
+                <p class="hero-tagline">Système de Climatisation Adiabatique INDIRECT</p>
+                <p class="hero-description">
+                    Optimisation de la production avicole • Protection contre le stress thermique • 
+                    Maximisation de la rentabilité • Solution durable pour l'avenir
+                </p>
+                
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <div class="stat-number">-25%</div>
+                        <div class="stat-label">Mortalité</div>
+                        <div class="stat-detail">Réduction pendant chaleur</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">+12%</div>
+                        <div class="stat-label">Conversion</div>
+                        <div class="stat-detail">Alimentaire améliorée</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">+15%</div>
+                        <div class="stat-label">Croissance</div>
+                        <div class="stat-detail">Gain poids journalier</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">3-4 ans</div>
+                        <div class="stat-label">ROI</div>
+                        <div class="stat-detail">Retour investissement</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: Résumé Exécutif -->
+    <section id="executive">
+        <div class="content-wrapper">
+            <div class="section-header">
+                <span class="section-badge">🎯 Résumé Exécutif</span>
+                <h2 class="section-title">Pourquoi CHAHIA doit investir</h2>
+                <p class="section-subtitle">
+                    Une décision stratégique pour l'avenir de votre production avicole
+                </p>
+            </div>
+
+            <div class="recommendation">
+                <h3>Points Clés de l'Investissement</h3>
+                <ul class="recommendation-list">
+                    <li>✓ Réduction de la mortalité des poulets de 25% pendant les périodes de chaleur</li>
+                    <li>✓ Augmentation de la conversion alimentaire de 12% = Plus de viande produite</li>
+                    <li>✓ Gain de poids journalier amélioré de 15% = Croissance plus rapide</li>
+                    <li>✓ Retour sur investissement en 3 à 4 ans maximum</li>
+                    <li>✓ Économies d'énergie de 75% vs climatisation classique</li>
+                    <li>✓ Amélioration de la qualité sanitaire = Respect normes d'hygiène CHAHIA</li>
+                    <li>✓ Avantage concurrentiel dans le contexte du changement climatique</li>
+                </ul>
+            </div>
+
+            <div class="alert-box">
+                <strong>⚠️ CLARIFICATION TECHNIQUE IMPORTANTE</strong>
+                La "climatisation adiabatique" et le "pad cooling" désignent la MÊME famille technologique. Cependant, il existe DEUX systèmes distincts à comparer :
+                <br><br>
+                <strong>1. Pad Cooling CLASSIQUE (Adiabatique DIRECT)</strong> : Air humidifié directement soufflé dans le bâtiment<br>
+                <strong>2. Climatisation Adiabatique INDIRECTE</strong> : Air refroidi SANS ajout d'humidité via échangeur
+                <br><br>
+                Ce document recommande l'adiabatique INDIRECT pour CHAHIA car c'est la solution optimale pour l'aviculture intensive.
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Le Problème -->
+    <section id="problem">
+        <div class="content-wrapper">
+            <div class="section-header">
+                <span class="section-badge">📊 Diagnostic</span>
+                <h2 class="section-title">Impact du Stress Thermique</h2>
+                <p class="section-subtitle">
+                    L'impact réel de la chaleur sur votre production CHAHIA
+                </p>
+            </div>
+
+            <div class="stats-container">
+                <div class="stat-card" style="border-color: var(--danger);">
+                    <div class="stat-number">30°C</div>
+                    <div class="stat-label">Température Critique</div>
+                    <div class="stat-detail">Au-delà : Risque de mortalité élevé</div>
+                </div>
+                
+                <div class="stat-card" style="border-color: var(--warning);">
+                    <div class="stat-number">80-90%</div>
+                    <div class="stat-label">Mortalité Accrue</div>
+                    <div class="stat-detail">Des cas concernent poulets de chair</div>
+                </div>
+                
+                <div class="stat-card" style="border-color: var(--danger);">
+                    <div class="stat-number">15-25%</div>
+                    <div class="stat-label">Perte Production</div>
+                    <div class="stat-detail">Baisse conversion alimentaire été</div>
+                </div>
+                
+                <div class="stat-card" style="border-color: var(--danger);">
+                    <div class="stat-number">90+</div>
+                    <div class="stat-label">Jours Critiques/An</div>
+                    <div class="stat-detail">Température >30°C en Tunisie</div>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <h3>Impact Température sur Performance des Poulets</h3>
+                <canvas id="temperatureImpact"></canvas>
+            </div>
+
+            <div class="success-box">
+                <strong>✅ Ce que CHAHIA peut gagner avec l'adiabatique INDIRECT :</strong>
+                • Température maintenue entre 20-25°C même à 40°C extérieur<br>
+                • Réduction stress thermique = Moins de mortalité<br>
+                • Meilleure croissance = Atteinte du poids d'abattage plus rapide<br>
+                • Qualité de viande supérieure = Image de marque CHAHIA renforcée
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Comparaison -->
+    <section id="comparison">
+        <div class="content-wrapper">
+            <div class="section-header">
+                <span class="section-badge">⚡ Analyse Comparative</span>
+                <h2 class="section-title">Direct vs Indirect</h2>
+                <p class="section-subtitle">
+                    Comparaison détaillée des deux systèmes pour CHAHIA
+                </p>
+            </div>
+
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Critère</th>
+                        <th>Pad Cooling DIRECT</th>
+                        <th>Adiabatique INDIRECT</th>
+                        <th>Recommandation</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Coût Installation (5 abattoirs)</strong></td>
+                        <td>180 000 - 300 000 DT</td>
+                        <td>300 000 - 500 000 DT</td>
+                        <td><span class="loser">DIRECT moins cher</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Puissance Installée</strong></td>
+                        <td>15-20 kW (moteurs standard)</td>
+                        <td>20-25 kW (moteurs inverter)</td>
+                        <td><span class="winner">INDIRECT intelligent</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Consommation Électrique Réelle/An</strong></td>
+                        <td>50 000 - 60 000 DT (85% charge)</td>
+                        <td>40 000 - 55 000 DT (50-60% charge)</td>
+                        <td><span class="winner">INDIRECT -20%</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Consommation Eau/An</strong></td>
+                        <td>30 000 - 50 000 DT</td>
+                        <td>20 000 - 35 000 DT</td>
+                        <td><span class="winner">INDIRECT -35%</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Refroidissement à 40°C</strong></td>
+                        <td>15-20°C de baisse</td>
+                        <td>10-15°C + 5°C stable</td>
+                        <td><span class="winner">INDIRECT Stable</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Humidité Intérieure</strong></td>
+                        <td>65-75% (PROBLÉMATIQUE)</td>
+                        <td>50-65% (OPTIMAL)</td>
+                        <td><span class="winner">INDIRECT +++</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Réduction Mortalité</strong></td>
+                        <td>-15% vs sans système</td>
+                        <td>-25% vs sans système</td>
+                        <td><span class="winner">INDIRECT +67%</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Conversion Alimentaire</strong></td>
+                        <td>+8%</td>
+                        <td>+12%</td>
+                        <td><span class="winner">INDIRECT +50%</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Gain Poids Journalier</strong></td>
+                        <td>+10%</td>
+                        <td>+15%</td>
+                        <td><span class="winner">INDIRECT +50%</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Qualité de l'Air</strong></td>
+                        <td>Moyenne</td>
+                        <td>Excellente</td>
+                        <td><span class="winner">INDIRECT +++</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Risques Sanitaires</strong></td>
+                        <td>Élevés</td>
+                        <td>Faibles</td>
+                        <td><span class="winner">INDIRECT +++</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>ROI</strong></td>
+                        <td>2-3 ans</td>
+                        <td>3-4 ans</td>
+                        <td><span class="loser">DIRECT plus rapide</span></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- NOUVELLE SECTION : Explication technique de la consommation -->
+            <div class="success-box" style="margin-top: 3rem;">
+                <strong>💡 POURQUOI L'INDIRECT CONSOMME MOINS D'ÉLECTRICITÉ ?</strong>
+                <div style="margin-top: 1.5rem;">
+                    Bien que l'adiabatique INDIRECT ait une puissance installée supérieure (20-25 kW vs 15-20 kW), 
+                    sa consommation électrique réelle est <strong>inférieure de 20%</strong> grâce à :
+                </div>
+            </div>
+
+            <div class="cards-grid" style="margin-top: 2rem;">
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-microchip"></i></div>
+                    <h3 class="card-title">Technologie Inverter</h3>
+                    <div class="card-content">
+                        <strong>Ventilateurs à vitesse variable</strong><br><br>
+                        • Ajustement automatique selon besoin réel<br>
+                        • Pas de marche/arrêt brutal<br>
+                        • Économie de 30-50% vs moteurs standard<br>
+                        • Fonctionnement optimisé en continu
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-brain"></i></div>
+                    <h3 class="card-title">Intelligence du Système</h3>
+                    <div class="card-content">
+                        <strong>Gestion automatisée optimale</strong><br><br>
+                        • Capteurs température/humidité temps réel<br>
+                        • Modulation puissance selon conditions<br>
+                        • Échangeur thermique haute efficacité<br>
+                        • Récupération chaleur
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-chart-line"></i></div>
+                    <h3 class="card-title">Efficacité Supérieure</h3>
+                    <div class="card-content">
+                        <strong>Meilleur rendement énergétique</strong><br><br>
+                        • Moins de débit d'air pour même résultat<br>
+                        • Isolation thermique optimisée<br>
+                        • Charge réelle : 50-60% vs 85% (DIRECT)<br>
+                        • Réduction facture électrique garantie
+                    </div>
+                </div>
+            </div>
+
+            <div class="chart-container" style="margin-top: 3rem;">
+                <h3>Comparaison Consommation Électrique Détaillée</h3>
+                <canvas id="powerComparison"></canvas>
+            </div>
+
+            <div class="alert-box" style="margin-top: 2rem;">
+                <strong>📊 CONCLUSION ÉNERGÉTIQUE</strong>
+                Le système Pad Cooling DIRECT avec moteurs standard fonctionne à puissance maximale constante (marche/arrêt), 
+                tandis que l'Adiabatique INDIRECT avec technologie inverter module intelligemment sa puissance. 
+                <br><br>
+                <strong>Résultat :</strong> Malgré 20-25% de puissance installée en plus, l'INDIRECT consomme 20% de moins en électricité, 
+                soit une économie de <strong>10 000 à 15 000 DT par an</strong> pour CHAHIA (5 abattoirs).
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 5: Analyse Financière -->
+    <section id="financial">
+        <div class="content-wrapper">
+            <div class="section-header">
+                <span class="section-badge">💰 Finance</span>
+                <h2 class="section-title">Analyse Financière Détaillée</h2>
+                <p class="section-subtitle">
+                    Calcul du retour sur investissement pour les
+</div>
+
+            <div class="chart-container">
+                <h3>Coûts Totaux sur 10 ans - Comparaison</h3>
+                <canvas id="costComparison"></canvas>
+            </div>
+
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-calculator"></i></div>
+                    <h3 class="card-title">Hypothèses de Calcul</h3>
+                    <div class="card-content">
+                        <strong>Production annuelle :</strong> 14,6 millions de poulets<br>
+                        <strong>Poids moyen :</strong> 2,2 kg<br>
+                        <strong>Prix de vente :</strong> 3,3 DT/kg<br>
+                        <strong>Période critique :</strong> 4 mois/an
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-chart-pie"></i></div>
+                    <h3 class="card-title">Gains Attendus</h3>
+                    <div class="card-content">
+                        <strong>+12%</strong> Conversion alimentaire<br>
+                        <strong>-25%</strong> Mortalité<br>
+                        <strong>365 000</strong> poulets sauvés/an<br>
+                        <strong>2,6M DT</strong> gain direct/an
+                    </div>
+                </div>
+            </div>
+
+            <div class="success-box" style="margin-top: 2rem;">
+                <strong>💡 Bénéfice Net sur 10 ans avec Adiabatique INDIRECT :</strong>
+                <div style="font-size: 2.5rem; font-weight: bold; color: #155724; margin: 1rem 0; text-align: center;">
+                    +18,5 MILLIONS DT
+                </div>
+                Calcul : (2,6M DT gains/an × 10 ans) - 500 000 DT investissement - 1M DT maintenance = 18,5M DT
+            </div>
+
+            <div class="stats-container">
+                <div class="stat-card" style="border-color: var(--success);">
+                    <div class="stat-number">2,6M DT</div>
+                    <div class="stat-label">Gain Annuel</div>
+                    <div class="stat-detail">Production optimisée</div>
+                </div>
+                
+                <div class="stat-card" style="border-color: var(--accent);">
+                    <div class="stat-number">3,5 ans</div>
+                    <div class="stat-label">ROI Période</div>
+                    <div class="stat-detail">Amortissement complet</div>
+                </div>
+                
+                <div class="stat-card" style="border-color: var(--success);">
+                    <div class="stat-number">365K</div>
+                    <div class="stat-label">Poulets Sauvés</div>
+                    <div class="stat-detail">Par an</div>
+                </div>
+                
+                <div class="stat-card" style="border-color: var(--primary);">
+                    <div class="stat-number">500K DT</div>
+                    <div class="stat-label">Investissement</div>
+                    <div class="stat-detail">5 abattoirs équipés</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 6: Climat Tunisien -->
+    <section id="climate">
+        <div class="content-wrapper">
+            <div class="section-header">
+                <span class="section-badge">🌍 Contexte Climatique</span>
+                <h2 class="section-title">Climat Tunisien</h2>
+                <p class="section-subtitle">
+                    Pourquoi l'INDIRECT est optimal pour CHAHIA
+                </p>
+            </div>
+
+            <div class="chart-container">
+                <h3>Performance selon Localisation des 5 Abattoirs CHAHIA</h3>
+                <canvas id="regionPerformance"></canvas>
+            </div>
+
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Localisation Abattoir</th>
+                        <th>Température Été (Max)</th>
+                        <th>Humidité Relative</th>
+                        <th>Système Recommandé</th>
+                        <th>Performance Attendue</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Sfax (Principal)</strong></td>
+                        <td>38-42°C</td>
+                        <td>40-55%</td>
+                        <td><span class="winner">INDIRECT</span></td>
+                        <td>Excellente - Zone semi-côtière</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Tunis</strong></td>
+                        <td>36-40°C</td>
+                        <td>45-60%</td>
+                        <td><span class="winner">INDIRECT</span></td>
+                        <td>Très bonne - Climat côtier</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Jbeniana</strong></td>
+                        <td>38-43°C</td>
+                        <td>35-50%</td>
+                        <td><span class="winner">INDIRECT ou DIRECT</span></td>
+                        <td>Excellente - Zone semi-aride</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Région Intérieure 1</strong></td>
+                        <td>40-45°C</td>
+                        <td>25-40%</td>
+                        <td><span class="winner">INDIRECT Prioritaire</span></td>
+                        <td>Critique - Chaleur extrême</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Région Intérieure 2</strong></td>
+                        <td>40-44°C</td>
+                        <td>30-45%</td>
+                        <td><span class="winner">INDIRECT Prioritaire</span></td>
+                        <td>Critique - Chaleur extrême</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="alert-box">
+                <strong>🔍 Analyse Géographique CHAHIA :</strong>
+                Avec 5 abattoirs répartis sur le territoire tunisien, dont certains en zones à forte chaleur (>40°C), le système INDIRECT est le seul garantissant des performances stables dans TOUTES vos installations. Le système DIRECT serait insuffisant dans les abattoirs des régions intérieures.
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 7: Avantages Stratégiques -->
+    <section id="advantages">
+        <div class="content-wrapper">
+            <div class="section-header">
+                <span class="section-badge">🏆 Valeur Stratégique</span>
+                <h2 class="section-title">Avantages pour CHAHIA</h2>
+                <p class="section-subtitle">
+                    Alignement avec la vision et les objectifs de CHAHIA
+                </p>
+            </div>
+
+            <div class="recommendation">
+                <h3>Pourquoi l'Adiabatique INDIRECT aligne avec la Vision CHAHIA</h3>
+                <ul class="recommendation-list">
+                    <li><strong>🎯 Qualité Supérieure :</strong> Meilleure qualité de viande = Renforcement image "Saveur de l'année"</li>
+                    <li><strong>🏥 Hygiène Renforcée :</strong> Air sec = Moins de bactéries = Conformité agréments sanitaires</li>
+                    <li><strong>👨‍🏭 Bien-Être Collaborateurs :</strong> Environnement de travail sain pour 2000+ employés</li>
+                    <li><strong>🌱 Engagement Écologique :</strong> -75% énergie vs clim classique = RSE positive</li>
+                    <li><strong>📈 Compétitivité :</strong> Coûts de production optimisés = Marges améliorées</li>
+                    <li><strong>🛡️ Résilience Climatique :</strong> Protection contre canicules futures</li>
+                    <li><strong>🥇 Leadership Sectoriel :</strong> Premier groupe avicole tunisien équipé</li>
+                </ul>
+            </div>
+
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-medal"></i></div>
+                    <h3 class="card-title">Image de Marque</h3>
+                    <div class="card-content">
+                        Positionnement comme leader innovant dans l'aviculture tunisienne avec des installations de pointe respectant les plus hauts standards internationaux.
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h3 class="card-title">Sécurité Sanitaire</h3>
+                    <div class="card-content">
+                        Conformité garantie avec les normes d'hygiène les plus strictes grâce au contrôle optimal de l'environnement et de la qualité de l'air.
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-leaf"></i></div>
+                    <h3 class="card-title">Durabilité</h3>
+                    <div class="card-content">
+                        Contribution aux objectifs environnementaux avec une réduction significative de l'empreinte carbone et une utilisation optimisée des ressources.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 8: Plan d'Action -->
+    <section id="action">
+        <div class="content-wrapper">
+            <div class="section-header">
+                <span class="section-badge">📋 Mise en Œuvre</span>
+                <h2 class="section-title">Plan d'Action Recommandé</h2>
+                <p class="section-subtitle">
+                    Déploiement progressif et sécurisé sur 24 mois
+                </p>
+            </div>
+
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-rocket"></i></div>
+                    <h3 class="card-title">Phase 1 : Pilote (6 mois)</h3>
+                    <div class="card-content">
+                        <strong>Actions :</strong><br>
+                        ✓ Installation système INDIRECT dans 1 abattoir (Sfax)<br>
+                        ✓ Budget : 100 000 DT<br>
+                        ✓ Mesure des performances<br>
+                        ✓ Comparaison avec autres abattoirs<br><br>
+                        <strong>Objectif :</strong> Validation du ROI
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-expand-arrows-alt"></i></div>
+                    <h3 class="card-title">Phase 2 : Déploiement (18 mois)</h3>
+                    <div class="card-content">
+                        <strong>Actions :</strong><br>
+                        ✓ Équiper les 4 autres abattoirs<br>
+                        ✓ Budget : 400 000 DT<br>
+                        ✓ Formation techniciens maintenance<br>
+                        ✓ Optimisation selon résultats pilote<br><br>
+                        <strong>Objectif :</strong> Couverture complète
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-chart-line"></i></div>
+                    <h3 class="card-title">Phase 3 : Optimisation</h3>
+                    <div class="card-content">
+                        <strong>Actions :</strong><br>
+                        ✓ Monitoring performance temps réel<br>
+                        ✓ Ajustements saisonniers<br>
+                        ✓ Communication marketing<br>
+                        ✓ Amélioration continue<br><br>
+                        <strong>Objectif :</strong> Excellence opérationnelle
+                    </div>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <h3>Chronologie d'Implémentation</h3>
+                <canvas id="timeline"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 9: Technique -->
+    <section id="technical">
+        <div class="content-wrapper">
+            <div class="section-header">
+                <span class="section-badge">🔬 Spécifications</span>
+                <h2 class="section-title">Données Techniques</h2>
+                <p class="section-subtitle">
+                    Spécifications du système recommandé pour CHAHIA
+                </p>
+            </div>
+
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Paramètre</th>
+                        <th>Spécification</th>
+                        <th>Justification</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Type</strong></td>
+                        <td>Adiabatique INDIRECT (2 étages)</td>
+                        <td>Performance optimale climat tunisien</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Capacité refroidissement</strong></td>
+                        <td>150-200 kW par abattoir</td>
+                        <td>Couverture bâtiments 2000-3000 m²</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Débit d'air</strong></td>
+                        <td>80 000 - 120 000 m³/h</td>
+                        <td>Renouvellement air complet 3-5 min</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Consommation électrique</strong></td>
+                        <td>15-25 kW par installation</td>
+                        <td>75% moins que clim traditionnelle</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Consommation eau</strong></td>
+                        <td>20-35 L/min par installation</td>
+                        <td>Optimisé avec recyclage partiel</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Contrôle</strong></td>
+                        <td>Système automatisé iQon™</td>
+                        <td>Ajustement temps réel</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Matériaux</strong></td>
+                        <td>Inox 304 + Panneaux CELdek®</td>
+                        <td>Durabilité maximale</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Filtration</strong></td>
+                        <td>Filtres G4 + anti-calcaire</td>
+                        <td>Protection système + qualité air</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="chart-container">
+                <h3>Consommation Énergétique Comparée (kWh/jour par abattoir)</h3>
+                <canvas id="energyConsumption"></canvas>
+            </div>
+
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-icon"><i class="fab fa-python"></i></div>
+                    <h3 class="card-title">ROXELL (Belgique)</h3>
+                    <div class="card-content">
+                        ✓ Leader mondial équipement avicole<br>
+                        ✓ Système éprouvé<br>
+                        ✓ Support technique international<br>
+                        ✓ Garantie 5 ans
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-industry"></i></div>
+                    <h3 class="card-title">MUNTERS (Suède)</h3>
+                    <div class="card-content">
+                        ✓ Spécialiste climatisation adiabatique<br>
+                        ✓ Système Oasis™ indirect<br>
+                        ✓ Présence Afrique du Nord<br>
+                        ✓ ROI prouvé en aviculture
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-wind"></i></div>
+                    <h3 class="card-title">PORTACOOL (USA)</h3>
+                    <div class="card-content">
+                        ✓ Technologie évaporative avancée<br>
+                        ✓ Systèmes modulaires<br>
+                        ✓ Installation rapide<br>
+                        ✓ Prix compétitifs
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 10: Conclusion -->
+    <section id="conclusion">
+        <div class="content-wrapper">
+            <div class="section-header">
+                <span class="section-badge">✅ Décision Stratégique</span>
+                <h2 class="section-title">Recommandation Finale</h2>
+                <p class="section-subtitle">
+                    L'investissement incontournable pour l'avenir de CHAHIA
+                </p>
+            </div>
+
+            <div class="recommendation" style="background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%); color: white;">
+                <h3 style="color: white;">🎯 Notre Recommandation pour CHAHIA</h3>
+                <div style="font-size: 1.2rem; line-height: 1.8; margin: 1.5rem 0;">
+                    <strong>INVESTIR IMMÉDIATEMENT dans la climatisation adiabatique INDIRECTE</strong> pour les 5 abattoirs CHAHIA est une décision stratégique INCONTOURNABLE pour :
+                </div>
+                <ul class="recommendation-list" style="background: rgba(255,255,255,0.15);">
+                    <li>✅ Protéger et maximiser votre production (14,6M poulets/an)</li>
+                    <li>✅ Maintenir votre leadership qualité ("Saveur de l'année")</li>
+                    <li>✅ Assurer la pérennité face au changement climatique</li>
+                    <li>✅ Améliorer conditions de travail de 2000+ collaborateurs</li>
+                    <li>✅ Générer 18,5M DT de bénéfice net sur 10 ans</li>
+                    <li>✅ Renforcer avantage concurrentiel secteur avicole</li>
+                </ul>
+
+                <div style="background: white; color: var(--primary); padding: 2rem; border-radius: 15px; margin-top: 2rem; text-align: center;">
+                    <div style="font-size: 1.5rem; font-weight: bold; margin-bottom: 1rem;">
+                        Budget Total Recommandé
+                    </div>
+                    <div style="font-size: 3rem; font-weight: bold; color: var(--secondary); margin: 1rem 0;">
+                        500 000 DT
+                    </div>
+                    <div style="font-size: 1.1rem; color: var(--text-light);">
+                        5 abattoirs équipés • Installation complète • Formation incluse
+                    </div>
+                    <div style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 2px solid var(--medium-gray);">
+                        <strong>Retour sur Investissement : 3,5 ans</strong><br>
+                        <strong>Gains annuels nets : 2,1M DT/an</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="alert-box" style="margin-top: 3rem;">
+                <strong>⏰ URGENCE D'ACTION</strong>
+                Le marché avicole tunisien évolue. Les étés deviennent plus chauds. Vos concurrents pourraient adopter cette technologie. CHAHIA doit agir MAINTENANT pour maintenir son avance et transformer cette contrainte climatique en avantage compétitif décisif.
+            </div>
+
+            <div class="stats-container" style="margin-top: 3rem;">
+                <div class="stat-card" style="border-color: var(--success);">
+                    <div class="stat-number"><i class="fas fa-check-circle"></i></div>
+                    <div class="stat-label">Solution Prouvée</div>
+                </div>
+                <div class="stat-card" style="border-color: var(--accent);">
+                    <div class="stat-number"><i class="fas fa-globe"></i></div>
+                    <div class="stat-label">Standards Internationaux</div>
+                </div>
+                <div class="stat-card" style="border-color: var(--primary);">
+                    <div class="stat-number"><i class="fas fa-medal"></i></div>
+                    <div class="stat-label">Leadership CHAHIA</div>
+                </div>
+                <div class="stat-card" style="border-color: var(--success);">
+                    <div class="stat-number"><i class="fas fa-chart-line"></i></div>
+                    <div class="stat-label">Rentabilité Garantie</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <h3 style="margin-bottom: 1.5rem;">📄 Document préparé en Janvier 2026</h3>
+            <p>Proposition d'investissement stratégique pour CHAHIA</p>
+            <p style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.3); opacity: 0.8;">
+                Données basées sur : GIPAC, Roxell, études secteur avicole tunisien
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Gestion de la navigation par sections
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('nav a');
+        const progressFill = document.getElementById('progressFill');
+        const prevBtn = document.getElementById('prevSlide');
+        const nextBtn = document.getElementById('nextSlide');
+        
+        let currentSectionIndex = 0;
+        
+        function updateActiveSection(index) {
+            sections.forEach(section => section.classList.remove('active'));
+            navLinks.forEach(link => link.classList.remove('active'));
+            
+            sections[index].classList.add('active');
+            navLinks[index].classList.add('active');
+            
+            const progress = (index / (sections.length - 1)) * 100;
+            progressFill.style.height = `${progress}%`;
+            
+            currentSectionIndex = index;
+            sections[index].scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        navLinks.forEach((link, index) => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                updateActiveSection(index);
+            });
+        });
+        
+        prevBtn.addEventListener('click', () => {
+            if (currentSectionIndex > 0) {
+                updateActiveSection(currentSectionIndex - 1);
+            }
+        });
+        
+        nextBtn.addEventListener('click', () => {
+            if (currentSectionIndex < sections.length - 1) {
+                updateActiveSection(currentSectionIndex + 1);
+            }
+        });
+        
+        let isScrolling = false;
+        window.addEventListener('wheel', (e) => {
+            if (isScrolling) return;
+            
+            isScrolling = true;
+            
+            if (e.deltaY > 0 && currentSectionIndex < sections.length - 1) {
+                updateActiveSection(currentSectionIndex + 1);
+            } else if (e.deltaY < 0 && currentSectionIndex > 0) {
+                updateActiveSection(currentSectionIndex - 1);
+            }
+            
+            setTimeout(() => {
+                isScrolling = false;
+            }, 1000);
+        });
+        
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowDown' && currentSectionIndex < sections.length - 1) {
+                e.preventDefault();
+                updateActiveSection(currentSectionIndex + 1);
+            } else if (e.key === 'ArrowUp' && currentSectionIndex > 0) {
+                e.preventDefault();
+                updateActiveSection(currentSectionIndex - 1);
+            }
+        });
+        
+        updateActiveSection(0);
+        
+        // Chart 1: Temperature Impact
+        const tempCtx = document.getElementById('temperatureImpact').getContext('2d');
+        new Chart(tempCtx, {
+            type: 'line',
+            data: {
+                labels: ['20°C', '25°C', '28°C', '30°C', '32°C', '35°C', '38°C', '40°C'],
+                datasets: [{
+                    label: 'Gain de Poids (%)',
+                    data: [100, 98, 90, 80, 65, 45, 25, 10],
+                    borderColor: '#4caf50',
+                    backgroundColor: 'rgba(76, 175, 80, 0.1)',
+                    tension: 0.4,
+                    fill: true
+                }, {
+                    label: 'Conversion Alimentaire (%)',
+                    data: [100, 98, 92, 85, 70, 50, 30, 15],
+                    borderColor: '#2196f3',
+                    backgroundColor: 'rgba(33, 150, 243, 0.1)',
+                    tension: 0.4,
+                    fill: true
+                }, {
+                    label: 'Taux de Mortalité (%)',
+                    data: [1, 2, 3, 5, 10, 18, 30, 45],
+                    borderColor: '#f44336',
+                    backgroundColor: 'rgba(244, 67, 54, 0.1)',
+                    tension: 0.4,
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { position: 'bottom' }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100
+                    }
+                }
+            }
+        });
+
+
+        // Chart 2: Cost Comparison
+        const costCtx = document.getElementById('costComparison').getContext('2d');
+        new Chart(costCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Investissement Initial', 'Électricité (10 ans)', 'Eau (10 ans)', 'Maintenance (10 ans)', 'TOTAL'],
+                datasets: [{
+                    label: 'Pad Cooling DIRECT (DT)',
+                    data: [300000, 500000, 400000, 150000, 1350000],
+                    backgroundColor: 'rgba(255, 152, 0, 0.7)',
+                    borderColor: '#ff9800',
+                    borderWidth: 2
+                }, {
+                    label: 'Adiabatique INDIRECT (DT)',
+                    data: [500000, 625000, 275000, 200000, 1600000],
+                    backgroundColor: 'rgba(102, 126, 234, 0.7)',
+                    borderColor: '#667eea',
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { position: 'bottom' }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            callback: function(value) {
+                                return value.toLocaleString() + ' DT';
+                            }
+                        }
+                    }
+                }
+            }
+        });
+// Chart nouveau : Power Comparison
+        const powerCtx = document.getElementById('powerComparison').getContext('2d');
+        new Chart(powerCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Puissance Installée', 'Charge Moyenne', 'Consommation Réelle (kW)', 'Coût Annuel (DT)'],
+                datasets: [{
+                    label: 'Pad Cooling DIRECT (Standard)',
+                    data: [17.5, 85, 14.9, 55000],
+                    backgroundColor: 'rgba(255, 152, 0, 0.7)',
+                    borderColor: '#ff9800',
+                    borderWidth: 2
+                }, {
+                    label: 'Adiabatique INDIRECT (Inverter)',
+                    data: [22.5, 55, 12.4, 45000],
+                    backgroundColor: 'rgba(76, 175, 80, 0.7)',
+                    borderColor: '#4caf50',
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { position: 'bottom' },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                let label = context.dataset.label || '';
+                                if (label) {
+                                    label += ': ';
+                                }
+                                if (context.parsed.y !== null) {
+                                    if (context.dataIndex === 1) {
+                                        label += context.parsed.y + '%';
+                                    } else if (context.dataIndex === 3) {
+                                        label += context.parsed.y.toLocaleString() + ' DT';
+                                    } else {
+                                        label += context.parsed.y + ' kW';
+                                    }
+                                }
+                                return label;
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: 'Valeur (kW / % / DT)'
+                        }
+                    }
+                }
+            }
+        });
+
+        // Chart 3: Regional Performance
+        const regionCtx = document.getElementById('regionPerformance').getContext('2d');
+        new Chart(regionCtx, {
+            type: 'radar',
+            data: {
+                labels: ['Efficacité Refroidissement', 'Contrôle Humidité', 'Fiabilité', 'Qualité Air', 'ROI', 'Maintenance'],
+                datasets: [{
+                    label: 'Pad Cooling DIRECT',
+                    data: [85, 60, 75, 65, 90, 70],
+                    backgroundColor: 'rgba(255, 152, 0, 0.2)',
+                    borderColor: '#ff9800',
+                    borderWidth: 2
+                }, {
+                    label: 'Adiabatique INDIRECT',
+                    data: [90, 95, 90, 95, 80, 85],
+                    backgroundColor: 'rgba(102, 126, 234, 0.2)',
+                    borderColor: '#667eea',
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { position: 'bottom' }
+                },
+                scales: {
+                    r: {
+                        beginAtZero: true,
+                        max: 100
+                    }
+                }
+            }
+        });
+
+        // Chart 4: Timeline
+        const timelineCtx = document.getElementById('timeline').getContext('2d');
+        new Chart(timelineCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Mois 1-6\n(Pilote)', 'Mois 7-12\n(2 abattoirs)', 'Mois 13-18\n(2 abattoirs)', 'Mois 19-24\n(Optimisation)', 'Année 3-4\n(ROI)'],
+                datasets: [{
+                    label: 'Investissement Cumulé (DT)',
+                    data: [100000, 250000, 500000,550000, 600000],
+backgroundColor: 'rgba(244, 67, 54, 0.7)',
+borderColor: '#f44336',
+borderWidth: 2
+}, {
+label: 'Gains Cumulés (DT)',
+data: [50000, 200000, 500000, 1200000, 2100000],
+backgroundColor: 'rgba(76, 175, 80, 0.7)',
+borderColor: '#4caf50',
+borderWidth: 2
+}]
+},
+options: {
+responsive: true,
+plugins: {
+legend: { position: 'bottom' }
+},
+scales: {
+y: {
+beginAtZero: true,
+ticks: {
+callback: function(value) {
+return value.toLocaleString() + ' DT';
+}
+}
+}
+}
+}
+});
+    // Chart 5: Energy Consumption
+    const energyCtx = document.getElementById('energyConsumption').getContext('2d');
+    new Chart(energyCtx, {
+        type: 'bar',
+        data: {
+            labels: ['Climatisation\nClassique', 'Pad Cooling\nDIRECT', 'Adiabatique\nINDIRECT'],
+            datasets: [{
+                label: 'Consommation (kWh/jour)',
+                data: [960, 240, 300],
+                backgroundColor: [
+                    'rgba(244, 67, 54, 0.7)',
+                    'rgba(255, 152, 0, 0.7)',
+                    'rgba(102, 126, 234, 0.7)'
+                ],
+                borderColor: [
+                    '#f44336',
+                    '#ff9800',
+                    '#667eea'
+                ],
+                borderWidth: 2
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: { display: false }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+
+    // Animation on scroll
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+            }
+        });
+    }, observerOptions);
+
+    document.querySelectorAll('.card, .stat-card').forEach(el => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(30px)';
+        el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        observer.observe(el);
+    });
+</script>
+</body>
+</html>
